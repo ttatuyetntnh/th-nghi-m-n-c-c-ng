@@ -1,0 +1,420 @@
+!DOCTYPE html
+html lang=vi
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleThí nghiệm ảo Nước Cứng và Nước Mềmtitle
+    script src=httpscdn.tailwindcss.comscript
+    style
+        .test-tube-container {
+            display flex;
+            align-items flex-end;
+            justify-content center;
+            height 250px;
+            width 100px;
+            position relative;
+        }
+
+        .test-tube {
+            width 50px;
+            height 200px;
+            border 3px solid rgba(255, 255, 255, 0.5);
+            border-top none;
+            border-radius 0 0 25px 25px;
+            position relative;
+            background-color rgba(255, 255, 255, 0.1);
+            overflow hidden;
+            box-shadow inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-tubebefore {
+            content '';
+            position absolute;
+            top 0;
+            left -3px;
+            width calc(100% + 6px);
+            height 6px;
+            border 3px solid rgba(255, 255, 255, 0.5);
+            border-radius 50%;
+        }
+
+        .liquid {
+            position absolute;
+            bottom 0;
+            left 0;
+            width 100%;
+            height 0%;
+            transition height 1s ease-in-out, background-color 0.5s;
+        }
+        
+        .liquid.distilled {
+             background-color rgba(173, 216, 230, 0.3);  Nhạt trong 
+        }
+        
+        .liquid.tap {
+             background-color rgba(173, 216, 230, 0.3);
+        }
+
+        .liquid.cloudy {
+            background-color rgba(220, 220, 220, 0.7);  Đục 
+        }
+
+        .bubbles {
+            position absolute;
+            bottom 50%;  Start above liquid 
+            left 0;
+            width 100%;
+            height 0%;
+            background-color rgba(255, 255, 255, 0.8);
+            border-radius 10px 10px 0 0;
+            transition height 1s ease-in-out;
+            display flex;
+            flex-wrap wrap;
+            justify-content space-around;
+            overflow hidden;
+        }
+        
+        .bubble {
+            width 10px;
+            height 10px;
+            background-color white;
+            border-radius 50%;
+            margin 2px;
+            border 1px solid rgba(200,200,200,0.5);
+        }
+
+        .pipette {
+            position absolute;
+            top -100px;
+            left 50%;
+            transform translateX(-50%);
+            width 20px;
+            height 80px;
+            background-color #ddd;
+            border-radius 10px 10px 5px 5px;
+            cursor pointer;
+            transition top 0.5s;
+            z-index 10;
+            display none;
+        }
+        
+        .pipetteafter {
+            content '';
+            position absolute;
+            bottom -10px;
+            left 50%;
+            transform translateX(-50%);
+            width 5px;
+            height 10px;
+            background-color #ddd;
+        }
+
+        .drop {
+            position absolute;
+            bottom -20px;
+            left 50%;
+            transform translateX(-50%);
+            width 8px;
+            height 12px;
+            background-color rgba(255, 255, 255, 0.8);
+            border-radius 50% 50% 50% 50%  60% 60% 40% 40%;
+            opacity 0;
+        }
+
+        @keyframes dropAnimation {
+            0% { top 0px; opacity 1; }
+            80% { top 100px; opacity 1; }
+            100% { top 120px; opacity 0; }
+        }
+
+        .dropping .drop {
+            animation dropAnimation 0.5s ease-in forwards;
+        }
+        
+        @keyframes shake {
+            0% { transform translateX(0) rotate(0deg); }
+            25% { transform translateX(-5px) rotate(-5deg); }
+            50% { transform translateX(5px) rotate(5deg); }
+            75% { transform translateX(-5px) rotate(-5deg); }
+            100% { transform translateX(0) rotate(0deg); }
+        }
+        
+        .shaking {
+            animation shake 0.2s linear infinite;
+        }
+    style
+head
+body class=bg-gray-100 min-h-screen p-8 font-sans
+
+    div class=max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6
+        h1 class=text-3xl font-bold text-center text-blue-700 mb-6Phòng Thí Nghiệm Ảo Nước Cứng & Nước Mềmh1
+        
+        div class=mb-8 p-4 bg-blue-50 rounded-lg border border-blue-200
+            h2 class=text-xl font-semibold text-blue-800 mb-2Hướng dẫnh2
+            ol class=list-decimal list-inside space-y-2 text-gray-700
+                liNhấn nút strongThêm Nướcstrong để đổ nước cất vào ống 1 và nước máy vào ống 2.li
+                liNhấn nút strongThêm Xà Phòngstrong để nhỏ dung dịch xà phòng vào cả hai ống.li
+                liNhấn nút strongLắc Ống Nghiệmstrong để trộn đều hóa chất.li
+                liQuan sát hiện tượng và ghi lại kết quả.li
+                liNhấn strongLàm Lạistrong để bắt đầu lại thí nghiệm.li
+            ol
+        div
+
+        !-- Bàn thí nghiệm --
+        div class=flex justify-around items-end bg-gray-800 p-8 rounded-lg mb-8 relative border-b-8 border-gray-600
+            
+            !-- Ống 1 Nước cất --
+            div class=flex flex-col items-center
+                div class=text-white mb-2 font-semiboldỐng 1 (Nước Cất)div
+                div class=test-tube-container id=tube-container-1
+                    div class=pipette id=pipette-1
+                        div class=dropdiv
+                    div
+                    div class=test-tube id=tube-1
+                        div class=liquid distilled id=liquid-1div
+                        div class=bubbles id=bubbles-1div
+                    div
+                div
+                div class=mt-4 text-gray-300 text-sm text-center h-12 id=status-1Trốngdiv
+            div
+
+            !-- Ống 2 Nước máy --
+            div class=flex flex-col items-center
+                div class=text-white mb-2 font-semiboldỐng 2 (Nước Máy)div
+                div class=test-tube-container id=tube-container-2
+                    div class=pipette id=pipette-2
+                        div class=dropdiv
+                    div
+                    div class=test-tube id=tube-2
+                        div class=liquid tap id=liquid-2div
+                        div class=bubbles id=bubbles-2div
+                    div
+                div
+                 div class=mt-4 text-gray-300 text-sm text-center h-12 id=status-2Trốngdiv
+            div
+        div
+
+        !-- Bảng điều khiển --
+        div class=flex justify-center space-x-4 mb-8
+            button id=btn-water class=px-6 py-2 bg-blue-500 text-white font-semibold rounded hoverbg-blue-600 transition disabledopacity-50 disabledcursor-not-allowed
+                1. Thêm Nước
+            button
+            button id=btn-soap class=px-6 py-2 bg-green-500 text-white font-semibold rounded hoverbg-green-600 transition disabledopacity-50 disabledcursor-not-allowed disabled
+                2. Thêm Xà Phòng
+            button
+            button id=btn-shake class=px-6 py-2 bg-yellow-500 text-white font-semibold rounded hoverbg-yellow-600 transition disabledopacity-50 disabledcursor-not-allowed disabled
+                3. Lắc Ống Nghiệm
+            button
+            button id=btn-reset class=px-6 py-2 bg-red-500 text-white font-semibold rounded hoverbg-red-600 transition
+                Làm Lại
+            button
+        div
+
+        !-- Kết quả quan sát --
+        div class=bg-gray-50 p-6 rounded-lg border
+            h3 class=text-lg font-bold mb-4Ghi Chép Kết Quảh3
+            table class=w-full text-left border-collapse
+                thead
+                    tr class=bg-gray-200
+                        th class=border p-2Ống Nghiệmth
+                        th class=border p-2Lượng Bọtth
+                        th class=border p-2Độ Trong của Nướcth
+                    tr
+                thead
+                tbody id=result-table
+                    tr
+                        td class=border p-2 font-semiboldỐng 1 (Nước Cất)td
+                        td class=border p-2 text-gray-500 id=res-foam-1-td
+                        td class=border p-2 text-gray-500 id=res-clear-1-td
+                    tr
+                    tr
+                        td class=border p-2 font-semiboldỐng 2 (Nước Máy)td
+                        td class=border p-2 text-gray-500 id=res-foam-2-td
+                        td class=border p-2 text-gray-500 id=res-clear-2-td
+                    tr
+                tbody
+            table
+            
+            div id=explanation class=mt-4 p-4 bg-yellow-50 rounded border border-yellow-200 hidden
+                h4 class=font-bold text-yellow-800Giải thích hiện tượngh4
+                p class=text-sm mt-2strongỐng 1strong Nước cất không chứa ion Ca2+ và Mg2+, xà phòng tan tốt tạo nhiều bọt, dung dịch trong suốt.p
+                p class=text-sm mt-1strongỐng 2strong Nước máy chứa ion Ca2+ và Mg2+ (nước cứng). Các ion này phản ứng với xà phòng tạo kết tủa trắng (cặn), làm dung dịch vẩn đục và giảm khả năng tạo bọt.p
+            div
+        div
+
+    div
+
+    script
+         State management
+        let step = 0;  0 empty, 1 water added, 2 soap added, 3 shaken
+
+         DOM Elements
+        const liquid1 = document.getElementById('liquid-1');
+        const liquid2 = document.getElementById('liquid-2');
+        const bubbles1 = document.getElementById('bubbles-1');
+        const bubbles2 = document.getElementById('bubbles-2');
+        const status1 = document.getElementById('status-1');
+        const status2 = document.getElementById('status-2');
+        
+        const pipette1 = document.getElementById('pipette-1');
+        const pipette2 = document.getElementById('pipette-2');
+        
+        const tubeContainer1 = document.getElementById('tube-container-1');
+        const tubeContainer2 = document.getElementById('tube-container-2');
+
+        const btnWater = document.getElementById('btn-water');
+        const btnSoap = document.getElementById('btn-soap');
+        const btnShake = document.getElementById('btn-shake');
+        const btnReset = document.getElementById('btn-reset');
+        
+        const explanation = document.getElementById('explanation');
+
+         Populate bubbles
+        function createBubbles(container, count) {
+            container.innerHTML = '';
+            for(let i=0; icount; i++) {
+                const b = document.createElement('div');
+                b.className = 'bubble';
+                b.style.width = (Math.random()  8 + 4) + 'px';
+                b.style.height = b.style.width;
+                container.appendChild(b);
+            }
+        }
+
+         Action Add Water
+        btnWater.addEventListener('click', () = {
+            if (step !== 0) return;
+            
+            liquid1.style.height = '50%';
+            liquid2.style.height = '50%';
+            
+            status1.innerText = Đã thêm 5ml Nước Cất;
+            status2.innerText = Đã thêm 5ml Nước Máy;
+            
+            btnWater.disabled = true;
+            btnSoap.disabled = false;
+            step = 1;
+        });
+
+         Action Add Soap
+        btnSoap.addEventListener('click', () = {
+            if (step !== 1) return;
+            
+            btnSoap.disabled = true;
+            
+             Show pipettes
+            pipette1.style.display = 'block';
+            pipette2.style.display = 'block';
+            
+            setTimeout(() = {
+                pipette1.style.top = '-20px';
+                pipette2.style.top = '-20px';
+                
+                setTimeout(() = {
+                    pipette1.classList.add('dropping');
+                    pipette2.classList.add('dropping');
+                    
+                    setTimeout(() = {
+                        liquid1.style.height = '55%';
+                        liquid2.style.height = '55%';
+                        status1.innerText = Đã thêm Xà Phòng;
+                        status2.innerText = Đã thêm Xà Phòng;
+                        
+                        pipette1.style.top = '-100px';
+                        pipette2.style.top = '-100px';
+                        
+                        setTimeout(() = {
+                             pipette1.style.display = 'none';
+                             pipette2.style.display = 'none';
+                             pipette1.classList.remove('dropping');
+                             pipette2.classList.remove('dropping');
+                             btnShake.disabled = false;
+                             step = 2;
+                        }, 500);
+                        
+                    }, 500);  Wait for drop animation
+                    
+                }, 500);  Wait for pipette lower
+            }, 100);
+        });
+
+         Action Shake
+        btnShake.addEventListener('click', () = {
+            if (step !== 2) return;
+            
+            btnShake.disabled = true;
+            
+             Shake animation
+            tubeContainer1.classList.add('shaking');
+            tubeContainer2.classList.add('shaking');
+            
+            status1.innerText = Đang lắc...;
+            status2.innerText = Đang lắc...;
+
+            setTimeout(() = {
+                tubeContainer1.classList.remove('shaking');
+                tubeContainer2.classList.remove('shaking');
+                
+                 Results for Tube 1 (Distilled - Soft Water)
+                liquid1.style.height = '50%';
+                bubbles1.style.bottom = '50%';
+                bubbles1.style.height = '40%';  Lots of foam
+                createBubbles(bubbles1, 30);
+                status1.innerHTML = span class='text-green-400'Nhiều bọt, nước trongspan;
+                
+                document.getElementById('res-foam-1').innerText = Nhiều, dày;
+                document.getElementById('res-foam-1').className = border p-2 text-green-600 font-bold;
+                document.getElementById('res-clear-1').innerText = Trong suốt;
+                
+                 Results for Tube 2 (Tap - Hard Water)
+                liquid2.classList.add('cloudy');  Gets cloudy due to precipitate
+                liquid2.style.height = '50%';
+                bubbles2.style.bottom = '50%';
+                bubbles2.style.height = '10%';  Little foam
+                createBubbles(bubbles2, 5);
+                status2.innerHTML = span class='text-yellow-400'Ít bọt, có vẩn đục trắngspan;
+                
+                document.getElementById('res-foam-2').innerText = Rất ít;
+                document.getElementById('res-foam-2').className = border p-2 text-red-600 font-bold;
+                document.getElementById('res-clear-2').innerText = Vẩn đục trắng (kết tủa);
+                
+                explanation.classList.remove('hidden');
+                
+                step = 3;
+            }, 2000);  Shake for 2 seconds
+        });
+
+         Action Reset
+        btnReset.addEventListener('click', () = {
+            step = 0;
+            
+            liquid1.style.height = '0%';
+            liquid2.style.height = '0%';
+            liquid2.classList.remove('cloudy');
+            
+            bubbles1.style.height = '0%';
+            bubbles2.style.height = '0%';
+            bubbles1.innerHTML = '';
+            bubbles2.innerHTML = '';
+            
+            status1.innerText = Trống;
+            status2.innerText = Trống;
+            
+            btnWater.disabled = false;
+            btnSoap.disabled = true;
+            btnShake.disabled = true;
+            
+            document.getElementById('res-foam-1').innerText = -;
+            document.getElementById('res-foam-1').className = border p-2 text-gray-500;
+            document.getElementById('res-clear-1').innerText = -;
+            
+            document.getElementById('res-foam-2').innerText = -;
+            document.getElementById('res-foam-2').className = border p-2 text-gray-500;
+            document.getElementById('res-clear-2').innerText = -;
+            
+            explanation.classList.add('hidden');
+        });
+
+    script
+body
+html
